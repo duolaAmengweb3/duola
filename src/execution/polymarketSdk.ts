@@ -1,5 +1,6 @@
 import { ClobClient, OrderType, Side, type TickSize } from "@polymarket/clob-client";
 import { Wallet } from "ethers";
+import { loadBuilderConfig } from "./builderConfig.js";
 
 interface SdkConfig {
   host: string;
@@ -87,13 +88,17 @@ async function buildClient(alias?: string): Promise<ClobClient> {
   );
 
   const apiCreds = await baseClient.createOrDeriveApiKey();
+  const builderConfig = loadBuilderConfig();
   return new ClobClient(
     config.host,
     config.chainId,
     signer,
     apiCreds,
     config.signatureType,
-    config.funderAddress
+    config.funderAddress,
+    undefined,
+    undefined,
+    builderConfig
   );
 }
 

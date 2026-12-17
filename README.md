@@ -372,6 +372,11 @@ duola follow config set whale execution.max_slippage_bps 100
 | `DUOLA_FUNDER_ADDRESS` | 资金地址（签名类型 1/2 时必填） |
 | `POLYMARKET_PROXY_URL` | HTTP 代理 |
 | `HTTPS_PROXY` / `HTTP_PROXY` | HTTP 代理（备选） |
+| `POLY_BUILDER_API_KEY` | Polymarket Builder 归因 Key（可选，与 `SECRET`/`PASSPHRASE` 同时配置，不增加手续费） |
+| `POLY_BUILDER_SECRET` | Polymarket Builder 归因 Secret（可选，本地 HMAC 模式） |
+| `POLY_BUILDER_PASSPHRASE` | Polymarket Builder 归因 Passphrase（可选，本地 HMAC 模式） |
+| `POLY_BUILDER_REMOTE_SIGNER_URL` | Polymarket Builder 远程签名器 HTTPS URL（可选，优先级高于本地凭证，默认关闭） |
+| `POLY_BUILDER_REMOTE_SIGNER_TOKEN` | 远程 Builder 签名器可选 Bearer Token（仅与 `POLY_BUILDER_REMOTE_SIGNER_URL` 配合） |
 
 ---
 
